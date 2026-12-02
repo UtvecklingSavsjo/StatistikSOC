@@ -2,6 +2,16 @@
 
 [Öppna dashboarden](https://utvecklingsavsjo.github.io/StatistikSOC/)
 
+## Överlämning till socialförvaltningen
+
+Börja med [överlämningsguiden](docs/overlamning.md). Den beskriver användning, ansvar att utse, uppdateringssätt och kända kvalitetsbrister.
+
+- [Datakällor och API-kopplingar per flik](docs/datakallor-och-api.md) – direkt API, automatisk CSV-import och manuellt sparade uttag.
+- [Drift och förvaltning](docs/drift-och-forvaltning.md) – kontroll av körningar, felhantering, manuell uppdatering och återställning.
+- [Koladas nyckeltal och visningsrubriker](docs/kolada-nyckeltal.md) – teknisk förteckning över konfigurerade KPI-koder.
+
+Överlämningsdokumentationen är kontrollerad 2026-12-02. Mottagande förvaltning behöver bekräfta ansvariga, åtkomst, notifieringar och hantering av kvarstående databrister.
+
 ## Automatisk månadsstatistik
 
 Socialstyrelsens månadsuppgifter hämtas varje dag kl. 05:23 UTC (06:23 svensk vintertid, 07:23 sommartid). GitHub kan fördröja schemalagda körningar. Det går också att välja **Run workflow** under [Actions → Uppdatera Socialstyrelsens månadsstatistik](https://github.com/UtvecklingSavsjo/StatistikSOC/actions/workflows/socialstyrelsen-monthly.yml).
