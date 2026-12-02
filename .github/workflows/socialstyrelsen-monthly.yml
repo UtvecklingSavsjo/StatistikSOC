@@ -1,0 +1,53 @@
+name: Uppdatera Socialstyrelsens månadsstatistik
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_socialstyrelsen.py'
+      - 'tests/**'
+      - '.github/workflows/socialstyrelsen-monthly.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: socialstyrelsen-monthly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.13'
+      - name: Testa import och felhantering
+        run: python -m unittest discover -s tests -v
+      - name: Hämta och validera månadsdata
+        run: python scripts/update_socialstyrelsen.py
+      - name: Kontrollera att dashboard och sparade data stämmer
+        run: python scripts/update_socialstyrelsen.py --check
+      - name: Spara godkända uppgifter
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add data/socialstyrelsen-monthly.json index.html
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: uppdatera Socialstyrelsens månadsstatistik"
+            git push origin HEAD:main
+          fi
+      - name: Publicera uppgifterna på GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
