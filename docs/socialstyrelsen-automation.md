@@ -20,8 +20,12 @@ Månadsdiagrammet för hemtjänst behåller sitt befintliga urval: Sävsjö, 65+
 - [x] Skriv tester för faktiska exportfiler, nytt år, saknade/sekretessmarkerade värden, oväntat format, bevarad historik och rättelser, utebliven skrivning vid källfel och konsekventa HTML-filer. Kör dem röda innan implementation.
 - [x] Implementera hämtare, parser, validering och generering; kör hela testsamlingen.
 - [x] Lägg till dagligt arbetsflöde, dokumentation och initiala uppdaterade data. Verifiera ett verkligt uttag och oförändrande omkörning.
-- [ ] Kontrollera publicerad dashboard i webbläsare. Granska ändringarna, pusha till main, följ första GitHub-körningen och verifiera att nya månader syns på den publicerade sidan.
+- [x] Kontrollera publicerad dashboard i webbläsare. Granska ändringarna, pusha till main, följ första GitHub-körningen och verifiera att nya månader syns på den publicerade sidan.
 
 ## Drift
 
 Exportformuläret är inte ett dokumenterat API och kan förändras. Importen ska då misslyckas tydligt i Actions och lämna publicerade värden kvar. GitHubs vanliga notifieringar för misslyckade körningar används. Inga nya hemligheter behövs. Nya månadsuppgifter kan ha eftersläpning eller saknas för en enskild kommun.
+
+## Verifierat 2026-12-02
+
+Åtta automatiska tester godkända. Verkligt uttag och oförändrande omkörning kontrollerade. Separat kodgranskning utan viktiga fynd. Första GitHub-körningen godkänd inklusive hämtning och Pages-byggbegäran: https://github.com/UtvecklingSavsjo/StatistikSOC/actions/runs/46897109646. Publicerad sida kontrollerad i webbläsare: september 2026 för hemtjänst (358 personer) och oktober 2026 för ekonomiskt bistånd (1 111 tkr, 116 hushåll, 185 mottagare). Inga JavaScript-fel observerade vid kontrollen.
