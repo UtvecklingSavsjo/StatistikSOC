@@ -6,6 +6,8 @@
 
 Börja med [överlämningsguiden](docs/overlamning.md). Den beskriver användning, ansvar att utse, uppdateringssätt och kända kvalitetsbrister.
 
+[Ladda ner den översiktliga dokumentationen som Word](docs/StatistikSOC_oversikt_och_overlamning.docx).
+
 - [Datakällor och API-kopplingar per flik](docs/datakallor-och-api.md) – direkt API, automatisk CSV-import och manuellt sparade uttag.
 - [Drift och förvaltning](docs/drift-och-forvaltning.md) – kontroll av körningar, felhantering, manuell uppdatering och återställning.
 - [Koladas nyckeltal och visningsrubriker](docs/kolada-nyckeltal.md) – teknisk förteckning över konfigurerade KPI-koder.
