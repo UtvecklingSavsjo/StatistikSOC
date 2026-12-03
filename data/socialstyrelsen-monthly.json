@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-02",
+  "checked_at": "2026-12-03",
   "economic_assistance": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "data": {
       "adult-recipients": {
         "604": {
@@ -2616,7 +2616,7 @@
       },
       "2026": {
         "1": 365,
-        "10": null,
+        "10": 363,
         "11": null,
         "12": null,
         "2": 373,
@@ -2629,9 +2629,9 @@
         "9": 358
       }
     },
-    "latest_period": "2026-09",
+    "latest_period": "2026-10",
     "municipality": "684",
-    "source_updated": "2026-11-04",
+    "source_updated": "2026-12-03",
     "source_url": "https://sdb.socialstyrelsen.se/if_ald/"
   },
   "schema_version": 1
